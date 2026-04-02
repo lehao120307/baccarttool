@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AI Baccarat Tool</title>
+    <style>
+        :root { --primary: #007bff; --danger: #dc3545; --success: #28a745; --bg: #121212; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); color: white; margin: 0; padding: env(safe-area-inset-top) 15px; overflow: hidden; }
+        .card { background: #1e1e1e; border-radius: 15px; padding: 20px; margin-top: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        .result-display { font-size: 1.5rem; font-weight: bold; color: #ffc107; margin-bottom: 10px; }
+        .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+        button { border: none; border-radius: 12px; padding: 25px; font-size: 1.2rem; font-weight: bold; color: white; transition: 0.2s; -webkit-tap-highlight-color: transparent; }
+        button:active { transform: scale(0.95); opacity: 0.8; }
+        .p-btn { background: var(--primary); }
+        .b-btn { background: var(--danger); }
+        .t-btn { background: var(--success); grid-column: span 2; padding: 15px; }
+        .history-log { margin-top: 20px; font-size: 0.9rem; color: #888; word-wrap: break-word; line-height: 2; }
+        .stats-row { display: flex; justify-content: space-between; margin-top: 10px; font-size: 0.8rem; border-top: 1px solid #333; padding-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div id="prediction" class="result-display">DỰ ĐOÁN: ĐỢI...</div>
+        <div id="bet-advice" style="font-size: 0.9rem;">Mức cược: 0đ (Đang tính)</div>
+    </div>
+
+    <div class="btn-grid">
+        <button class="p-btn" onclick="add('P')">PLAYER</button>
+        <button class="b-btn" onclick="add('B')">BANKER</button>
+        <button class="t-btn" onclick="add('T')">TIE (HÒA)</button>
+    </div>
+
+    <div class="history-log" id="history">Lịch sử: Trống</div>
+    
+    <div class="stats-row">
+        <span>P: <b id="countP">0</b></span>
+        <span>B: <b id="countB">0</b></span>
+        <span>T: <b id="countT">0</b></span>
+    </div>
+
+    <script>
+        let logs = [];
+        let p = 0, b = 0, t = 0;
+
+        function add(res) {
+            logs.push(res);
+            if(res === 'P') p++; else if(res === 'B') b++; else t++;
+            
+            // Cập nhật giao diện
+            document.getElementById('history').innerText = "Lịch sử: " + logs.slice(-15).join(' - ');
+            document.getElementById('countP').innerText = p;
+            document.getElementById('countB').innerText = b;
+            document.getElementById('countT').innerText = t;
+
+            // Logic dự đoán cơ bản (Ví dụ: Dự đoán lặp lại hoặc bẻ cầu)
+            let next = (logs.length % 2 === 0) ? "BANKER" : "PLAYER";
+            document.getElementById('prediction').innerText = "DỰ ĐOÁN: " + next;
+            document.getElementById('bet-advice').innerText = "Mức cược: " + (100 * (logs.length % 5 + 1)) + "k";
+        }
+    </script>
+</body>
+</html>
